@@ -1,418 +1,117 @@
-export default function GestionCrisisCMApp() {
-  const [tab, setTab] = React.useState("inicio");
-  const [selectedProblem, setSelectedProblem] = React.useState("Comentarios negativos");
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestión de Crisis CM</title>
+  <style>
+    *{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto}
+    body{margin:0;background:#0f172a;display:flex;justify-content:center;padding:20px}
+    .app{width:100%;max-width:380px;background:#fff;border-radius:30px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+    .header{background:linear-gradient(160deg,#0f172a,#1e3a8a);color:#fff;padding:20px}
+    .search{background:#fff;color:#333;border-radius:20px;padding:8px 12px;font-size:12px;margin-bottom:15px}
+    h1{font-size:20px;margin:0}
+    .content{padding:15px;background:#f1f5f9;min-height:400px}
+    .card{background:#fff;padding:12px;border-radius:16px;margin-bottom:10px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .btn{padding:12px;border-radius:20px;border:none;width:100%;margin-bottom:8px}
+    .active{background:#0f172a;color:#fff}
+    .nav{display:grid;grid-template-columns:repeat(5,1fr);background:#e2e8f0;padding:8px}
+    .nav button{background:none;border:none;font-size:10px}
+    .logo{background:#0f172a;color:#fff;width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:bold}
+  </style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <div class="search">🔎 html/Gestion_de_crisis.com</div>
+    <h1 id="title">Inicio</h1>
+  </div>
 
-  const brands = [
-    {
-      name: "NovaStyle",
-      issue: "Comentarios negativos",
-      status: "Contenida",
-      score: 86,
-      solution:
-        "Respondió en menos de 2 horas, aclaró el contexto con un video y activó atención personalizada.",
-      phase: 4,
-      severity: "Media",
-      logo: "NS",
-    },
-    {
-      name: "Foodly",
-      issue: "Fuga de información",
-      status: "Crítica",
-      score: 42,
-      solution:
-        "Comunicado oficial, cambio de protocolos y Q&A en historias destacadas.",
-      phase: 2,
-      severity: "Alta",
-      logo: "FD",
-    },
-    {
-      name: "UrbanBeat",
-      issue: "Error de marca",
-      status: "Recuperada",
-      score: 91,
-      solution:
-        "Eliminó la pieza, pidió disculpas y lanzó una campaña correctiva con creadores aliados.",
-      phase: 5,
-      severity: "Media",
-      logo: "UB",
-    },
-    {
-      name: "GlowSkin",
-      issue: "Acoso digital",
-      status: "Monitoreo",
-      score: 74,
-      solution:
-        "Moderación reforzada, filtros automáticos y mensajes guía para el equipo social.",
-      phase: 3,
-      severity: "Alta",
-      logo: "GS",
-    },
-    {
-      name: "MotoGrid",
-      issue: "Amenaza digital",
-      status: "Resuelta",
-      score: 95,
-      solution:
-        "Activó protocolo interno, comunicó por canales oficiales y centralizó respuestas.",
-      phase: 5,
-      severity: "Alta",
-      logo: "MG",
-    },
-    {
-      name: "CasaAura",
-      issue: "Desinformación",
-      status: "Controlada",
-      score: 88,
-      solution:
-        "Publicó pruebas, fijó un hilo explicativo y sumó voceros de confianza.",
-      phase: 4,
-      severity: "Media",
-      logo: "CA",
-    },
-  ];
+  <div class="content" id="content"></div>
 
-  const guides = {
-    "Comentarios negativos": {
-      color: "from-sky-500/20 to-blue-500/5",
-      steps: [
-        "Detecta el patrón de comentarios y clasifica volumen, tono y origen.",
-        "Responde con mensaje corto, empático y verificable.",
-        "Escala los casos repetidos a atención personalizada.",
-        "Publica actualización con acciones concretas tomadas.",
-      ],
-    },
-    "Fuga de información": {
-      color: "from-amber-500/20 to-orange-500/5",
-      steps: [
-        "Congela publicaciones no esenciales y revisa accesos.",
-        "Emite comunicado oficial con hechos confirmados.",
-        "Centraliza respuestas y evita versiones cruzadas.",
-        "Expón medidas correctivas y próximos pasos.",
-      ],
-    },
-    "Error de marca": {
-      color: "from-rose-500/20 to-pink-500/5",
-      steps: [
-        "Retira la pieza o publicación conflictiva.",
-        "Reconoce el error sin justificarlo en exceso.",
-        "Presenta la corrección con fecha y responsables.",
-        "Haz seguimiento de sentimiento durante 72 horas.",
-      ],
-    },
-    "Acoso digital": {
-      color: "from-slate-500/20 to-zinc-500/5",
-      steps: [
-        "Define política de moderación visible.",
-        "Oculta o reporta ataques y recopila evidencia.",
-        "Protege al vocero o CM con mensajes preaprobados.",
-        "Redirige la conversación a canales seguros.",
-      ],
-    },
-    "Amenaza digital": {
-      color: "from-emerald-500/20 to-green-500/5",
-      steps: [
-        "Verifica si hay riesgo real o suplantación.",
-        "Publica aviso solo en canales oficiales.",
-        "Coordina con legal, PR y seguridad digital.",
-        "Cierra con reporte interno y checklist preventivo.",
-      ],
-    },
-    Desinformación: {
-      color: "from-violet-500/20 to-indigo-500/5",
-      steps: [
-        "Identifica la afirmación falsa principal.",
-        "Corrige con evidencia visual o documental.",
-        "Fija el contenido aclaratorio en perfiles clave.",
-        "Mide reducción de menciones negativas y dudas.",
-      ],
-    },
-  };
+  <div class="nav">
+    <button onclick="setTab('inicio')">🏠<br>Inicio</button>
+    <button onclick="setTab('problemas')">⚠️<br>Problemas</button>
+    <button onclick="setTab('analisis')">📊<br>Análisis</button>
+    <button onclick="setTab('casos')">✅<br>Casos</button>
+    <button onclick="setTab('recursos')">📚<br>Recursos</button>
+  </div>
+</div>
 
-  const resources = [
-    {
-      title: "Manual de respuesta en crisis digitales",
-      type: "Guía",
-      source: "Hub de reputación",
-      href: "#",
-    },
-    {
-      title: "Libro: Comunicación de crisis para marcas",
-      type: "Libro",
-      source: "Biblioteca profesional",
-      href: "#",
-    },
-    {
-      title: "Artículo: cómo apagar una polémica online",
-      type: "Revista",
-      source: "Media Strategy",
-      href: "#",
-    },
-    {
-      title: "Checklist para community managers en crisis",
-      type: "Plantilla",
-      source: "Toolkit CM",
-      href: "#",
-    },
-  ];
+<script>
+let tab='inicio';
 
-  const successfulBrands = brands.filter((b) => b.score >= 85);
-  const visibleGuide = guides[selectedProblem];
+const brands=[
+{name:'Nike',issue:'Comentarios negativos',score:80},
+{name:'Starbucks',issue:'Error de marca',score:90},
+{name:'Volkswagen',issue:'Fuga info',score:70}
+];
 
-  const tabButton = (id, label, icon) => (
-    <button
-      onClick={() => setTab(id)}
-      className={`flex flex-col items-center gap-1 rounded-2xl px-3 py-2 text-[11px] transition ${
-        tab === id ? "bg-white text-slate-900 shadow" : "text-slate-500"
-      }`}
-    >
-      <span className="text-base">{icon}</span>
-      <span>{label}</span>
-    </button>
-  );
+function setTab(t){tab=t;render();}
 
-  const phaseLabel = (phase) => {
-    const labels = ["Detección", "Escalada", "Contención", "Recuperación", "Resuelta"];
-    return labels[phase - 1] || "Sin fase";
-  };
+function render(){
+  const c=document.getElementById('content');
+  const title=document.getElementById('title');
 
-  return (
-    <div className="min-h-screen bg-slate-100 p-4 text-slate-900">
-      <div className="mx-auto flex min-h-[820px] w-full max-w-sm flex-col overflow-hidden rounded-[36px] border border-slate-200 bg-white shadow-2xl">
-        <div className="bg-[radial-gradient(circle_at_top_left,_rgba(59,130,246,.45),_transparent_35%),linear-gradient(160deg,#081225,#0f1d45_55%,#172554)] px-5 pb-6 pt-5 text-white">
-          <div className="mb-5 flex items-center rounded-full bg-white/95 px-3 py-2 text-sm text-slate-700 shadow-lg">
-            <span className="mr-2">🔎</span>
-            <span className="truncate">html/Gestion_de_crisis.com</span>
-            <span className="ml-2 text-slate-400">✕</span>
-          </div>
-
-          {tab === "inicio" && (
-            <div className="space-y-4">
-              <div>
-                <p className="mb-2 text-xs uppercase tracking-[0.25em] text-blue-200">Plataforma CM</p>
-                <h1 className="text-4xl font-bold leading-tight">Gestión de Crisis en Tiempo Real</h1>
-                <p className="mt-3 max-w-xs text-sm text-slate-200">
-                  Detecta, analiza y aprende cómo distintas marcas resolvieron crisis en redes sociales.
-                </p>
-              </div>
-
-              <div className="rounded-[28px] border border-white/10 bg-white/5 p-5 backdrop-blur">
-                <div className="mx-auto flex h-44 w-44 items-center justify-center rounded-full border border-blue-400/20 bg-[radial-gradient(circle,_rgba(59,130,246,.35),_rgba(15,23,42,.1)_50%,transparent_70%)] shadow-[0_0_60px_rgba(59,130,246,.2)]">
-                  <div className="flex h-20 w-20 items-center justify-center rounded-full border border-blue-300/30 bg-blue-500/15 text-4xl shadow-inner">
-                    ↻
-                  </div>
-                </div>
-                <div className="mt-4 grid grid-cols-3 gap-3 text-center text-xs">
-                  <div className="rounded-2xl bg-white/10 p-3">
-                    <div className="text-xl font-bold">48</div>
-                    <div className="text-slate-300">Casos</div>
-                  </div>
-                  <div className="rounded-2xl bg-white/10 p-3">
-                    <div className="text-xl font-bold">12</div>
-                    <div className="text-slate-300">Activos</div>
-                  </div>
-                  <div className="rounded-2xl bg-white/10 p-3">
-                    <div className="text-xl font-bold">87%</div>
-                    <div className="text-slate-300">Éxito</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {tab === "analisis" && (
-            <div>
-              <p className="text-sm font-medium text-blue-200">Panel de seguimiento</p>
-              <h2 className="mt-2 text-3xl font-bold">Análisis Post-Crisis</h2>
-              <p className="mt-2 text-sm text-slate-200">Observa en qué fase va cada marca y qué tan cerca está de estabilizar su reputación.</p>
-            </div>
-          )}
-
-          {tab !== "inicio" && tab !== "analisis" && (
-            <div>
-              <p className="text-sm font-medium text-blue-200">Gestión estratégica</p>
-              <h2 className="mt-2 text-3xl font-bold">
-                {tab === "problemas" && "Problemáticas Comunes"}
-                {tab === "casos" && "Casos de Éxito"}
-                {tab === "recursos" && "Guía de Supervivencia"}
-              </h2>
-            </div>
-          )}
-        </div>
-
-        <div className="flex-1 overflow-y-auto bg-slate-50 px-4 pb-28 pt-4">
-          {tab === "problemas" && (
-            <div className="space-y-4">
-              <p className="text-sm text-slate-500">Selecciona una problemática para ver el protocolo sugerido.</p>
-              {Object.keys(guides).map((item) => (
-                <button
-                  key={item}
-                  onClick={() => setSelectedProblem(item)}
-                  className={`w-full rounded-full border px-5 py-4 text-left text-base shadow-sm transition ${
-                    selectedProblem === item
-                      ? "border-slate-900 bg-slate-900 text-white"
-                      : "border-slate-200 bg-white text-slate-800"
-                  }`}
-                >
-                  {item}
-                </button>
-              ))}
-
-              <div className={`rounded-[28px] border border-slate-200 bg-gradient-to-br ${visibleGuide.color} p-5`}>
-                <div className="mb-3 flex items-center justify-between">
-                  <h3 className="text-lg font-semibold">Plan de acción</h3>
-                  <span className="rounded-full bg-white/80 px-3 py-1 text-xs font-medium text-slate-700">
-                    {selectedProblem}
-                  </span>
-                </div>
-                <div className="space-y-3">
-                  {visibleGuide.steps.map((step, index) => (
-                    <div key={index} className="rounded-2xl bg-white/80 p-3 text-sm text-slate-700 shadow-sm">
-                      <span className="mr-2 font-semibold text-slate-900">{index + 1}.</span>
-                      {step}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          )}
-
-          {tab === "analisis" && (
-            <div className="space-y-4">
-              {brands.map((brand) => (
-                <div key={brand.name} className="rounded-[24px] border border-slate-200 bg-white p-4 shadow-sm">
-                  <div className="mb-3 flex items-center gap-3">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-900 font-bold text-white">
-                      {brand.logo}
-                    </div>
-                    <div>
-                      <div className="font-semibold">{brand.name}</div>
-                      <div className="text-sm text-slate-500">{brand.issue}</div>
-                    </div>
-                    <div className="ml-auto rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">
-                      {brand.status}
-                    </div>
-                  </div>
-
-                  <div className="mb-2 flex items-center justify-between text-sm">
-                    <span>Fase actual</span>
-                    <span className="font-medium">{phaseLabel(brand.phase)}</span>
-                  </div>
-                  <div className="mb-3 flex gap-2">
-                    {[1, 2, 3, 4, 5].map((n) => (
-                      <div
-                        key={n}
-                        className={`h-3 flex-1 rounded-full ${n <= brand.phase ? "bg-slate-900" : "bg-slate-200"}`}
-                      />
-                    ))}
-                  </div>
-
-                  <div className="mb-2 flex items-center justify-between text-sm">
-                    <span>Eficiencia de respuesta</span>
-                    <span className="font-semibold">{brand.score}%</span>
-                  </div>
-                  <div className="h-3 overflow-hidden rounded-full bg-slate-200">
-                    <div className="h-full rounded-full bg-gradient-to-r from-rose-400 via-amber-400 to-emerald-400" style={{ width: `${brand.score}%` }} />
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {tab === "casos" && (
-            <div className="grid grid-cols-2 gap-3">
-              {successfulBrands.map((brand) => (
-                <div key={brand.name} className="rounded-[24px] border border-slate-200 bg-white p-3 shadow-sm">
-                  <div className="mb-3 flex h-28 items-center justify-center rounded-[20px] bg-gradient-to-br from-slate-900 to-slate-700 text-3xl font-bold text-white">
-                    {brand.logo}
-                  </div>
-                  <div className="text-[11px] font-semibold uppercase tracking-wide text-emerald-600">Success case</div>
-                  <h3 className="mt-1 text-base font-semibold">{brand.name}</h3>
-                  <p className="mt-1 text-sm text-slate-500">{brand.issue}</p>
-                  <div className="mt-3 flex items-center justify-between">
-                    <span className="text-xs text-slate-500">Resultado</span>
-                    <span className="rounded-full bg-emerald-100 px-2 py-1 text-xs font-semibold text-emerald-700">
-                      {brand.score}%
-                    </span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {tab === "recursos" && (
-            <div className="space-y-4">
-              {resources.map((resource) => (
-                <a
-                  key={resource.title}
-                  href={resource.href}
-                  className="block rounded-[24px] border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5"
-                >
-                  <div className="mb-3 flex h-36 items-center justify-center rounded-[20px] bg-gradient-to-br from-teal-100 via-slate-100 to-blue-100 text-5xl">
-                    📘
-                  </div>
-                  <div className="flex items-center justify-between text-xs text-slate-500">
-                    <span>{resource.type}</span>
-                    <span>{resource.source}</span>
-                  </div>
-                  <h3 className="mt-2 text-lg font-semibold">{resource.title}</h3>
-                  <p className="mt-2 text-sm text-slate-500">Toca para abrir el recurso y profundizar en la solución de la problemática.</p>
-                </a>
-              ))}
-            </div>
-          )}
-
-          {tab === "inicio" && (
-            <div className="space-y-4">
-              <div className="rounded-[28px] bg-white p-4 shadow-sm ring-1 ring-slate-200">
-                <div className="mb-3 flex items-center justify-between">
-                  <h3 className="text-lg font-semibold">Alertas destacadas</h3>
-                  <span className="rounded-full bg-rose-100 px-3 py-1 text-xs font-semibold text-rose-700">En crecimiento</span>
-                </div>
-                <div className="space-y-3">
-                  {brands.slice(0, 3).map((brand) => (
-                    <div key={brand.name} className="flex items-center gap-3 rounded-2xl bg-slate-50 p-3">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-900 text-sm font-bold text-white">
-                        {brand.logo}
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <div className="font-medium">{brand.name}</div>
-                        <div className="truncate text-sm text-slate-500">{brand.issue}</div>
-                      </div>
-                      <div className="text-right">
-                        <div className="text-sm font-semibold">{brand.score}%</div>
-                        <div className="text-xs text-slate-400">respuesta</div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div className="rounded-[24px] bg-white p-4 shadow-sm ring-1 ring-slate-200">
-                  <div className="text-sm text-slate-500">Problemática top</div>
-                  <div className="mt-2 text-lg font-bold">Comentarios negativos</div>
-                  <div className="mt-4 text-xs text-slate-400">Más recurrente esta semana</div>
-                </div>
-                <div className="rounded-[24px] bg-white p-4 shadow-sm ring-1 ring-slate-200">
-                  <div className="text-sm text-slate-500">Mejor referencia</div>
-                  <div className="mt-2 text-lg font-bold">MotoGrid</div>
-                  <div className="mt-4 text-xs text-slate-400">95% de eficiencia</div>
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
-
-        <div className="sticky bottom-0 border-t border-slate-200 bg-slate-100/95 px-3 py-3 backdrop-blur">
-          <div className="grid grid-cols-5 gap-2 rounded-[28px] bg-slate-200/70 p-2">
-            {tabButton("inicio", "Inicio", "🏠")}
-            {tabButton("problemas", "Problemas", "⚠️")}
-            {tabButton("analisis", "Análisis", "📊")}
-            {tabButton("casos", "Casos", "✅")}
-            {tabButton("recursos", "Recursos", "📚")}
-          </div>
-        </div>
+  if(tab==='inicio'){
+    title.innerText='Gestión de Crisis';
+    c.innerHTML=`
+      <div class="card">
+        Plataforma para analizar crisis en redes sociales 📉
       </div>
-    </div>
-  );
+      ${brands.map(b=>`
+        <div class="card">
+          <b>${b.name}</b><br>
+          ${b.issue} - ${b.score}%
+        </div>
+      `).join('')}
+    `;
+  }
+
+  if(tab==='problemas'){
+    title.innerText='Problemáticas';
+    c.innerHTML=`
+      <button class="btn">Comentarios negativos</button>
+      <button class="btn">Fuga de información</button>
+      <button class="btn">Error de marca</button>
+      <button class="btn">Acoso digital</button>
+    `;
+  }
+
+  if(tab==='analisis'){
+    title.innerText='Análisis';
+    c.innerHTML=brands.map(b=>`
+      <div class="card">
+        <b>${b.name}</b><br>
+        Progreso: ${b.score}%
+      </div>
+    `).join('');
+  }
+
+  if(tab==='casos'){
+    title.innerText='Casos de éxito';
+    c.innerHTML=`
+      <div class="grid">
+        ${brands.map(b=>`
+          <div class="card">${b.name}<br>${b.score}%</div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  if(tab==='recursos'){
+    title.innerText='Recursos';
+    c.innerHTML=`
+      <div class="card">📘 Guía crisis</div>
+      <div class="card">📗 Libro CM</div>
+      <div class="card">📙 Artículos</div>
+    `;
+  }
 }
+
+render();
+</script>
+
+</body>
+</html>
